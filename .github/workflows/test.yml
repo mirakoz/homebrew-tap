@@ -1,0 +1,31 @@
+name: Test formula
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: macos-26
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show the toolchain
+        run: sw_vers; xcrun --show-sdk-version; brew --version
+      - name: Tap this checkout
+        run: brew tap mirakoz/tap "$GITHUB_WORKSPACE"
+      - name: Build from source
+        run: brew install --build-from-source --verbose mirakoz/tap/chargesurf
+      - name: brew test
+        run: brew test mirakoz/tap/chargesurf
+      - name: Check the built app
+        run: |
+          P="$(brew --prefix chargesurf)/libexec/build/ChargeSurf.app"
+          codesign --verify --deep --strict "$P"
+          codesign -d --entitlements - "$P/Contents/PlugIns/ChargeSurfWidget.appex"
+          "$(brew --prefix chargesurf)/libexec/build/ChargeSurf.app/Contents/MacOS/ChargeSurf" --preview "$RUNNER_TEMP/panel.png" --demo sailing
+          ls -la "$RUNNER_TEMP/panel.png"
+      - name: brew audit
+        continue-on-error: true
+        run: brew audit --strict --formula mirakoz/tap/chargesurf

@@ -1,8 +1,8 @@
 class Chargesurf < Formula
   desc "Free, open-source battery charge limiter for Apple Silicon MacBooks"
   homepage "https://github.com/mirakoz/ChargeSurf"
-  url "https://github.com/mirakoz/ChargeSurf/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "0d6baf43213a312d41943f690ac1145eae7b05afc473867e5c551f7bf5d0de14"
+  url "https://github.com/mirakoz/ChargeSurf/archive/refs/tags/v0.6.1.tar.gz"
+  sha256 "dd25e490c219c4f284ed130d7eac64d1c4c95ee77668db321358be091c11be69"
   license "GPL-2.0-only"
   head "https://github.com/mirakoz/ChargeSurf.git", branch: "main"
 
